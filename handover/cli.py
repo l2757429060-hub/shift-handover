@@ -16,6 +16,15 @@ from .scheduler import Scheduler, SchedulerConfig
 from .worklog import CAPSULE_MAX_CHARS, Worklog
 
 
+def _force_utf8() -> None:
+    """Windows consoles default to cp1252/cp936; Chinese task titles would crash."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def _build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="handover", description="Agent shift handover toolkit")
     ap.add_argument("--root", default=".handover", help="state directory (default: .handover)")
@@ -118,6 +127,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _force_utf8()
     args = _build_parser().parse_args(argv)
     root = Path(args.root)
     queue = Queue(root / "queue.db")

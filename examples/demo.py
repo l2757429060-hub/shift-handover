@@ -22,6 +22,11 @@ ROOT = Path(__file__).resolve().parent.parent / ".demo"
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
     if ROOT.exists():
         shutil.rmtree(ROOT, ignore_errors=True)
     queue = Queue(ROOT / "queue.db")
