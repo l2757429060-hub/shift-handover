@@ -29,19 +29,9 @@ The hard part of multi-agent systems is not "letting a model call tools". It is 
 
 Most agent frameworks orchestrate *inside* a session. This library handles *between* sessions: how work is handed over, how concurrent writers avoid stepping on each other, and how failures leave a trace.
 
-## Handoff vs handover
+## Naming
 
-In agent-land, **handoff** usually means "transfer control from one agent to another *within a run*" (the OpenAI Agents SDK sense). This project is about a different thing: **handover between shifts** — the previous process died, the context was compacted, someone else is picking up, and the work must continue.
-
-**Handover** is an old word in hospitals, factories, and on-call rotations: shift handover. Every module here is built around that metaphor:
-
-- `queue` is the roster: who picks up which job, when;
-- `worklog` is the handover note: where the last shift stopped, where the next one starts;
-- `journal` is the duty log: who did what, when;
-- `locks` enforce "one writer at a time";
-- `pushguard` is the sign-off: the work counts as handed over only when it is verifiably done.
-
-> **A handoff transfers control. A handover transfers responsibility.**
+In everyday English *handoff* and *handover* are near-synonyms (American English prefers the former). The only reason this repo uses the latter: in agent SDKs, "handoff" already means transferring control to another agent *inside a run*. This library covers the gap *between* runs — what survives a dead process or a compacted context. No deeper philosophy than that.
 
 ## What you get
 
