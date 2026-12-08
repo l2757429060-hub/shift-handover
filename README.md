@@ -29,10 +29,6 @@ The hard part of multi-agent systems is not "letting a model call tools". It is 
 
 Most agent frameworks orchestrate *inside* a session. This library handles *between* sessions: how work is handed over, how concurrent writers avoid stepping on each other, and how failures leave a trace.
 
-## Naming
-
-In everyday English *handoff* and *handover* are near-synonyms (American English prefers the former). The only reason this repo uses the latter: in agent SDKs, "handoff" already means transferring control to another agent *inside a run*. This library covers the gap *between* runs — what survives a dead process or a compacted context. No deeper philosophy than that.
-
 ## What you get
 
 | Module | Role | Key design |
