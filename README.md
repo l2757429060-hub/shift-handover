@@ -83,21 +83,19 @@ q.add("build", ["python", "-m", "pytest"])
 Scheduler(q, config=SchedulerConfig(max_parallel=2)).run()
 ```
 
-## Guarantees and non-guarantees
+## Guarantees and limits
 
-**Guarantees**
+- **At-least-once**: a claimed task carries a lease; when the lease expires or the worker dies, `reclaim_expired()` returns it to the pool.
+- **Bounded attempts**: every claim counts as one, including a killed worker; `fail(retry=False)` stops retries immediately.
+- **Append-only logs**: `journal.jsonl` and `events.log` are never rewritten; unparsable lines are counted separately.
+- **Drain, don't kill**: `drain()` writes a stop file, stops claiming new work, and waits for running tasks.
+- **Verified push**: `push()` returns `ok=True` only when the remote SHA from `ls-remote` matches local HEAD.
 
-- *At-least-once*: expired leases and dead workers return tasks to the pool.
-- *Bounded attempts*: each claim consumes one; `fail(retry=False)` stops burning quota on a hopeless task.
-- *Append-only audit*: logs are appended, never rewritten; bad lines are counted, not fatal.
-- *Drain, not kill*: stopping is a file, so running work finishes instead of leaving half-written output everywhere.
-- *Verifiable push*: `ok=True` only when the remote ref matches local HEAD.
+Not provided:
 
-**Non-guarantees**
-
-- *Exactly-once*: not attempted, not pretended. Bring an idempotency key (the task id works).
-- *Distributed*: single-machine SQLite is a deliberate boundary; swap the backend for Postgres/Redis if you need more.
-- *Security isolation*: no sandbox, no permissions beyond quotas; that is your layer.
+- **Exactly-once**: bring an idempotency key when needed; the task id works.
+- **Multi-machine**: SQLite is single-host; replace the backend behind the same interface.
+- **Security isolation**: no sandbox or permission layer.
 
 ## Layout
 
@@ -130,15 +128,6 @@ State lives in `.handover/`:
   repo.lock              repo write lock
   outbox/                failed pushes awaiting retry
 ```
-
-## What it is not
-
-- Not an LLM framework: no model calls, no prompt management, no tool schemas.
-- Not a workflow DSL: no DAG, no visual builder; a task is a command.
-- Not a Celery/Temporal replacement: no broker, no distributed transactions.
-- No UI: CLI and readable files only.
-
-It does one thing: **make a team of agents that forgets, collides, and misreports work like a crew that actually has a shift handover procedure.**
 
 ## How it relates to other tools
 

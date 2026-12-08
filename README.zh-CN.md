@@ -83,21 +83,19 @@ q.add("build", ["python", "-m", "pytest"])
 Scheduler(q, config=SchedulerConfig(max_parallel=2)).run()
 ```
 
-## 保证与不保证
+## 保证与限制
 
-**保证**
+- **至少执行一次**：任务被抢占后带租约；租约过期或 worker 死亡，`reclaim_expired()` 把它放回队列。
+- **尝试次数有上限**：每次 `claim` 计一次，worker 被杀也算；`fail(retry=False)` 直接停止重试。
+- **日志只追加**：`journal.jsonl` 与 `events.log` 不改写；解析失败的行单独计数。
+- **停止是排空**：`drain()` 只写 stop 文件，不再接新任务，等在跑的任务结束。
+- **推送要验证**：`push()` 只在远端 SHA 与本地 HEAD 一致时返回 `ok=True`。
 
-- *At-least-once*：租约到期或进程死亡后任务回到池子，至少被执行一次。
-- *Attempts 有上限*：worker 每次抢占都消耗一次尝试；`fail(retry=False)` 可以显式止损。
-- *审计 append-only*：日志只追加，不改写；坏行单独统计，不阻塞读取。
-- *Drain 不杀进程*：停止信号是文件，正在跑的任务跑完再退，避免"停止"等于"到处半成品"。
-- *推送可验证*：只有 `remote ref == local HEAD` 才返回 `ok=True`。
+不提供的：
 
-**不保证**
-
-- *Exactly-once*：做不到，也不假装做得到。需要幂等的任务请自带幂等键（任务 id 可直接用作键）。
-- *分布式*：单机 SQLite 是刻意的边界。多机场景请换 Postgres/Redis 实现同一接口。
-- *安全隔离*：不提供沙箱、权限、配额审计之外的任何安全能力。
+- **恰好一次**：需要幂等时自带幂等键，任务 id 可以直接用。
+- **跨机器**：SQLite 是单机存储；多机需替换后端实现同一接口。
+- **安全隔离**：没有沙箱和权限控制。
 
 ## 结构
 
@@ -130,15 +128,6 @@ handover/
   repo.lock             仓库写锁
   outbox/               推送失败待重试
 ```
-
-## 它不是什么
-
-- 不是 LLM 框架：不封装模型调用、不做 prompt 管理、不管 tool schema。
-- 不是工作流 DSL：没有 DAG、没有可视化编排；任务就是一条命令。
-- 不是 Celery/Temporal 的替代品：没有 broker、没有分布式事务、没有重试退避策略库。
-- 没有 UI：只有 CLI 和可读的文件。
-
-它只做一件事：**让一支会失忆、会并发、会误报成功的 agent 队伍，像一支有交接班制度的班组那样工作。**
 
 ## 和其他方案的关系
 
