@@ -9,6 +9,10 @@ English | [中文](README.zh-CN.md)
 
 A small, dependency-free toolkit for running teams of AI agents as *shifts*: a durable task queue with leases, handover capsules that survive context resets, a two-stream audit trail, a cross-process repo write lock, channel routing with cooldowns, and a push guard that refuses to report success it cannot prove.
 
+![terminal demo](docs/demo.gif)
+
+*Terminal walkthrough: real commands, condensed output.*
+
 ```
 pip install shift-handover
 handover init
