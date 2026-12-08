@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-handoff"
+version = "0.1.0"
+description = "Durable task queues, handoff capsules and audit trails for teams of AI agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "l2757429060-hub" }]
+keywords = ["agents", "orchestration", "task-queue", "handoff", "audit", "llm"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+handoff = "handoff.cli:main"
+
+[tool.setuptools]
+packages = ["handoff"]
