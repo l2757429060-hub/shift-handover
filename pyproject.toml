@@ -1,25 +1,31 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-handover"
+name = "shift-handover"
 version = "0.1.0"
 description = "Durable task queues, handover capsules and audit trails for teams of AI agents"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "l2757429060-hub" }]
-keywords = ["agents", "orchestration", "task-queue", "handover", "audit", "llm"]
+keywords = ["agents", "multi-agent", "orchestration", "task-queue", "handover", "audit", "llm"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries",
 ]
 dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/l2757429060-hub/shift-handover"
+Repository = "https://github.com/l2757429060-hub/shift-handover"
+Issues = "https://github.com/l2757429060-hub/shift-handover/issues"
 
 [project.scripts]
 handover = "handover.cli:main"

@@ -1,6 +1,6 @@
-# agent-handover
+# shift-handover
 
-![tests](https://github.com/l2757429060-hub/agent-handover/actions/workflows/ci.yml/badge.svg)
+![tests](https://github.com/l2757429060-hub/shift-handover/actions/workflows/ci.yml/badge.svg)
 
 English | [中文](README.zh-CN.md)
 

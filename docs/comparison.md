@@ -4,7 +4,7 @@
 
 ## 对照表
 
-| 能力 | agent-handover | LangGraph | AutoGen | Claude Agent SDK | Celery | Temporal |
+| 能力 | shift-handover | LangGraph | AutoGen | Claude Agent SDK | Celery | Temporal |
 |---|---|---|---|---|---|---|
 | 会话内多 agent 编排 | ✗ | ✓ | ✓ | 部分 | ✗ | ✗ |
 | 跨会话任务队列 | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ |
