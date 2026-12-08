@@ -1,6 +1,7 @@
 # shift-handover
 
 ![tests](https://github.com/l2757429060-hub/shift-handover/actions/workflows/ci.yml/badge.svg)
+[![PyPI](https://img.shields.io/pypi/v/shift-handover.svg)](https://pypi.org/project/shift-handover/)
 
 中文 | [English](README.md)
 
@@ -9,9 +10,11 @@
 一套零依赖的小工具，把 AI agent 团队当成班次来跑：带租约的任务队列、能扛住上下文压缩的交接胶囊、双流审计日志、跨进程仓库写锁、带冷却的通道分配，以及一个"不验证成功就不敢说推送成功"的守卫。
 
 ```
-pip install -e .
-python examples/demo.py
+pip install shift-handover
+handover init
 ```
+
+从源码 checkout 的话，`python examples/demo.py` 会跑一班完整的演示。
 
 Python 3.10+，零第三方依赖，MIT。
 

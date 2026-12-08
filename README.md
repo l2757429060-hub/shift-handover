@@ -1,6 +1,7 @@
 # shift-handover
 
 ![tests](https://github.com/l2757429060-hub/shift-handover/actions/workflows/ci.yml/badge.svg)
+[![PyPI](https://img.shields.io/pypi/v/shift-handover.svg)](https://pypi.org/project/shift-handover/)
 
 English | [中文](README.zh-CN.md)
 
@@ -9,9 +10,11 @@ English | [中文](README.zh-CN.md)
 A small, dependency-free toolkit for running teams of AI agents as *shifts*: a durable task queue with leases, handover capsules that survive context resets, a two-stream audit trail, a cross-process repo write lock, channel routing with cooldowns, and a push guard that refuses to report success it cannot prove.
 
 ```
-pip install -e .
-python examples/demo.py
+pip install shift-handover
+handover init
 ```
+
+From a source checkout, `python examples/demo.py` runs an end-to-end shift.
 
 Python 3.10+, no third-party dependencies, MIT.
 
