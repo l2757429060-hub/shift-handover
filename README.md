@@ -1,5 +1,7 @@
 # agent-handoff
 
+![tests](https://github.com/l2757429060-hub/agent-handoff/actions/workflows/ci.yml/badge.svg)
+
 **管理一支连续几天的班次，而不是编排一次会话。**
 
 A small, dependency-free toolkit for running teams of AI agents as *shifts*: durable task queues with leases, handoff capsules that survive context resets, a two-stream audit trail, a cross-process repo write lock, channel routing with cooldowns, and a push guard that refuses to report success it cannot prove.
