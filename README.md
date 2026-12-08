@@ -11,7 +11,7 @@ A small, dependency-free toolkit for running teams of AI agents as *shifts*: a d
 
 ![terminal demo](docs/demo.gif)
 
-*Terminal walkthrough: real commands, condensed output.*
+*A 23-second walkthrough: a worker dies mid-task, the next process resumes from a capsule, two writers serialize on a lock, and a failed push is caught instead of reported as success.*
 
 ```
 pip install shift-handover
