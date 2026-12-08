@@ -1,4 +1,4 @@
-"""handoff -- durable task queues, handoff capsules and audit trails for agent teams."""
+"""handover -- durable task queues, handover capsules and audit trails for agent teams."""
 
 from .channels import Channel, ChannelRegistry
 from .journal import Journal

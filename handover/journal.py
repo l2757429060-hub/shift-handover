@@ -31,7 +31,7 @@ def _iso(ts: float | None = None) -> str:
 
 
 class Journal:
-    def __init__(self, root: str | Path = ".handoff", *, rotate_bytes: int = 32 * 1024 * 1024):
+    def __init__(self, root: str | Path = ".handover", *, rotate_bytes: int = 32 * 1024 * 1024):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self.jsonl = self.root / "journal.jsonl"

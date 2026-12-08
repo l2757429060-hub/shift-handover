@@ -4,7 +4,7 @@ import time
 import unittest
 from pathlib import Path
 
-from handoff.locks import LockTimeout, RepoLock
+from handover.locks import LockTimeout, RepoLock
 
 
 class LockTests(unittest.TestCase):

@@ -1,4 +1,4 @@
-"""Handoff capsules: the thing that survives when a vendor session does not.
+"""handover capsules: the thing that survives when a vendor session does not.
 
 Vendor sessions (``--resume <id>``, ``--session-id``) live on someone else's
 server and are meaningless to the next CLI. A long task interrupted by a rate
@@ -6,8 +6,8 @@ limit therefore restarts from zero unless the state lives *in the repository*.
 
 This module keeps two files per task::
 
-    .handoff/worklog/<task>.json   machine-readable, append-only timeline
-    .handoff/worklog/<task>.md     human-readable, for eyeballing at 3am
+    .handover/worklog/<task>.json   machine-readable, append-only timeline
+    .handover/worklog/<task>.md     human-readable, for eyeballing at 3am
 
 A checkpoint is a *contract*: it refuses to be written without a concrete next
 action. "Continue" is not a next action. The capsule renderer then spends a
@@ -42,7 +42,7 @@ def _clip(text: Any, n: int) -> str:
 
 
 class Worklog:
-    def __init__(self, root: str | Path = ".handoff/worklog", *, repo: str | Path | None = None):
+    def __init__(self, root: str | Path = ".handover/worklog", *, repo: str | Path | None = None):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self.repo = Path(repo) if repo else None
@@ -322,7 +322,7 @@ class Worklog:
         packet = self.resume_packet(task)
         if packet["status"] == "unknown" and not packet["goal"] and not packet["next_actions"]:
             return ""
-        head = [f"【Handoff capsule v1 | {task}】"]
+        head = [f"【Handover capsule v1 | {task}】"]
         if packet["title"]:
             head.append(f"Title: {_clip(packet['title'], 120)}")
         if packet["goal"]:
@@ -395,7 +395,7 @@ class Worklog:
         if not segs and not data.get("goal"):
             return ""
         st = data.get("state") or {}
-        lines = [f"【Handoff context | {task}】"]
+        lines = [f"【handover context | {task}】"]
         if data.get("goal"):
             lines.append(f"Goal: {data['goal']}")
         lines.append(f"Status: {st.get('status') or 'in_progress'}")

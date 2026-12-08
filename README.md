@@ -1,10 +1,10 @@
-# agent-handoff
+# agent-handover
 
-![tests](https://github.com/l2757429060-hub/agent-handoff/actions/workflows/ci.yml/badge.svg)
+![tests](https://github.com/l2757429060-hub/agent-handover/actions/workflows/ci.yml/badge.svg)
 
-**管理一支连续几天的班次，而不是编排一次会话。**
+**把 agent 团队当班组来管：排班、交接、写锁、审计、交班验收。**
 
-A small, dependency-free toolkit for running teams of AI agents as *shifts*: durable task queues with leases, handoff capsules that survive context resets, a two-stream audit trail, a cross-process repo write lock, channel routing with cooldowns, and a push guard that refuses to report success it cannot prove.
+A small, dependency-free toolkit for running teams of AI agents as *shifts*: durable task queues with leases, handover capsules that survive context resets, a two-stream audit trail, a cross-process repo write lock, channel routing with cooldowns, and a push guard that refuses to report success it cannot prove.
 
 ```
 pip install -e .
@@ -27,53 +27,69 @@ Python 3.10+，零第三方依赖，MIT。
 
 主流 agent 框架解决的是"一次会话内怎么编排"；这里解决的是"会话之间怎么交接、并发怎么不互相踩、失败怎么留痕"。两者不冲突，可以叠加使用。
 
+## 为什么叫 handover，而不是 handoff
+
+在 agent 语境里，**handoff** 通常指"一次运行内，把控制权从一个 agent 转给另一个"（OpenAI Agents SDK 等用的就是这个语义）。而这个库处理的是另一件事：**班次之间的交接**——上一个进程死了、上下文被压缩了、换人接手了，工作还要继续。
+
+**Handover** 是医院、工厂、运维值班里本来就有的词：交接班。本项目所有设计都围绕这个词展开：
+
+- `queue` 是排班表：谁在什么时候接哪一单；
+- `worklog` 是交接记录：上一班做到哪、下一班从哪开始；
+- `journal` 是值班日志：谁在什么时候做了什么；
+- `locks` 是"同一时刻只能有一个人写"；
+- `pushguard` 是交班验收：活必须真的干完、真的上云，才算交班。
+
+一句话：
+
+> **Handoff 转交控制权；Handover 转交责任。**
+
 ## 它提供什么
 
 | 模块 | 作用 | 关键设计 |
 |---|---|---|
-| `handoff.queue` | SQLite 任务队列 | `BEGIN IMMEDIATE` 原子抢占；租约到期自动回收；attempts 在抢占时递增（worker 被杀也算一次），防"必杀任务"无限重试 |
-| `handoff.worklog` | 交接胶囊（JSON + Markdown 双份） | `checkpoint` 强制要求"做了什么 + 至少一条下一步"；渲染时硬保留尾部（下一动作、铁律、完整账路径），预算再紧也不截断 |
-| `handoff.journal` | 双流审计日志 | `journal.jsonl` 给机器，`events.log` 给人；单次 `os.write` 追加，不撕行；`health` 报告坏行 |
-| `handoff.locks` | 跨进程仓库写锁 | `O_CREAT\|O_EXCL`；记录 by/pid/token/acquired_at；回收过期锁写 history，不静默删除；release 校验 token |
-| `handoff.channels` | 通道打分与熔断 | 通道 = platform + account + device（限流常是设备/IP 级）；Laplace 平滑成功率；冷却、日配额、连续失败惩罚 |
-| `handoff.scheduler` | 班次调度器 | N 槽并行；每日预算持久化；`drain` 写 stop 文件而不是 SIGKILL；执行前把胶囊写进 prompt 文件并注入环境变量 |
-| `handoff.pushguard` | 推送守卫 | 失败分类 `AUTH/PROTECTED/REJECTED/NETWORK_DOWN`；失败进 outbox 不丢；成功必须用 `ls-remote` 与本地 HEAD 比对才算数 |
+| `handover.queue` | SQLite 任务队列 | `BEGIN IMMEDIATE` 原子抢占；租约到期自动回收；attempts 在抢占时递增（worker 被杀也算一次），防"必杀任务"无限重试 |
+| `handover.worklog` | 交接胶囊（JSON + Markdown 双份） | `checkpoint` 强制要求"做了什么 + 至少一条下一步"；渲染时硬保留尾部（下一动作、铁律、完整账路径），预算再紧也不截断 |
+| `handover.journal` | 双流审计日志 | `journal.jsonl` 给机器，`events.log` 给人；单次 `os.write` 追加，不撕行；`health` 报告坏行 |
+| `handover.locks` | 跨进程仓库写锁 | `O_CREAT\|O_EXCL`；记录 by/pid/token/acquired_at；回收过期锁写 history，不静默删除；release 校验 token |
+| `handover.channels` | 通道打分与熔断 | 通道 = platform + account + device（限流常是设备/IP 级）；Laplace 平滑成功率；冷却、日配额、连续失败惩罚 |
+| `handover.scheduler` | 班次调度器 | N 槽并行；每日预算持久化；`drain` 写 stop 文件而不是 SIGKILL；执行前把胶囊写进 prompt 文件并注入环境变量 |
+| `handover.pushguard` | 推送守卫 | 失败分类 `AUTH/PROTECTED/REJECTED/NETWORK_DOWN`；失败进 outbox 不丢；成功必须用 `ls-remote` 与本地 HEAD 比对才算数 |
 
 ## 60 秒上手
 
 ```bash
 # 1. 初始化
-handoff init
+handover init
 
 # 2. 排一个任务（argv 形式，不经过 shell）
-handoff add "跑测试" -- python -m pytest -q
+handover add "跑测试" -- python -m pytest -q
 
 # 3. 开一班（2 个槽位，每天最多 40 个任务）
-handoff run --max-parallel 2 --max-per-day 40
+handover run --max-parallel 2 --max-per-day 40
 
 # 4. 看账
-handoff list
-handoff stats
-handoff journal tail -n 20
+handover list
+handover stats
+handover journal tail -n 20
 ```
 
 想让 agent 接手时"不失忆"，就在任务开始前写一张胶囊：
 
 ```bash
-handoff worklog open t-abc --goal "把 queue 的租约测试补全" --accept "pytest 全绿"
-handoff worklog checkpoint t-abc --phase build \
+handover worklog open t-abc --goal "把 queue 的租约测试补全" --accept "pytest 全绿"
+handover worklog checkpoint t-abc --phase build \
   --did "写了 claim/reclaim 的用例" \
   --next "跑 pytest" --next "修失败用例" \
-  --file handoff/queue.py
-handoff worklog capsule t-abc        # 直接喂给下一个 agent 的 prompt
+  --file handover/queue.py
+handover worklog capsule t-abc        # 直接喂给下一个 agent 的 prompt
 ```
 
 Python API 同样简单：
 
 ```python
-from handoff import Queue, Scheduler, SchedulerConfig
+from handover import Queue, Scheduler, SchedulerConfig
 
-q = Queue(".handoff/queue.db")
+q = Queue(".handover/queue.db")
 q.add("build", ["python", "-m", "pytest"])
 Scheduler(q, config=SchedulerConfig(max_parallel=2)).run()
 ```
@@ -97,7 +113,7 @@ Scheduler(q, config=SchedulerConfig(max_parallel=2)).run()
 ## 结构
 
 ```
-handoff/
+handover/
   queue.py       SQLite 队列：claim / heartbeat / complete / fail / reclaim
   worklog.py     交接胶囊：open / checkpoint / capsule / brief / timeline
   journal.py     双流日志：append / tail / find / health
@@ -108,10 +124,10 @@ handoff/
   cli.py         命令行入口
 ```
 
-状态目录默认 `.handoff/`：
+状态目录默认 `.handover/`：
 
 ```
-.handoff/
+.handover/
   queue.db              任务队列（WAL）
   journal.jsonl         机器可读审计流
   events.log            人读事件流（EVT=...）
@@ -144,7 +160,7 @@ handoff/
 | Celery / RQ | 通用后台任务 | 不懂 agent 的交接语义，没有胶囊，没有推送验证 |
 | Temporal | 持久化工作流 | 重，需要服务端；面向业务事务而非 agent 班次 |
 
-可以叠加：用 LangGraph 管会话内协作，用 handoff 管会话之间的队列与交接。
+可以叠加：用 LangGraph 管会话内协作，用 handover 管会话之间的队列与交接。
 
 ## 来源
 
@@ -156,7 +172,7 @@ handoff/
 
 - [ ] Postgres 后端（多机）
 - [ ] 任务依赖（`depends_on`，含跨 lane）
-- [ ] `handoff report`：把 journal 生成班次周报
+- [ ] `handover report`：把 journal 生成班次周报
 - [ ] Webhook / 飞书通知适配器
 - [ ] 可插拔的 agent runner（现在只支持子进程命令）
 

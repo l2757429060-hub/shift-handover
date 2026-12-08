@@ -3,7 +3,7 @@ import time
 import unittest
 from pathlib import Path
 
-from handoff.queue import Queue, PENDING, RUNNING, DONE, FAILED
+from handover.queue import Queue, PENDING, RUNNING, DONE, FAILED
 
 
 class QueueTests(unittest.TestCase):

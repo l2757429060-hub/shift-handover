@@ -1,6 +1,6 @@
 import unittest
 
-from handoff.pushguard import (
+from handover.pushguard import (
     AUTH,
     CONFIG,
     NETWORK_DOWN,

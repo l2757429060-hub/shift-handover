@@ -107,7 +107,7 @@ def push(
     proxy: str | None = None,
     attempts: int = 3,
     backoff_s: float = 2.0,
-    outbox: str | Path = ".handoff/outbox",
+    outbox: str | Path = ".handover/outbox",
 ) -> dict[str, Any]:
     cwd = str(cwd)
     branch = branch or _git(["rev-parse", "--abbrev-ref", "HEAD"], cwd).stdout.strip()
@@ -152,7 +152,7 @@ def retry_outbox(
     *,
     remote: str = "origin",
     proxy: str | None = None,
-    outbox: str | Path = ".handoff/outbox",
+    outbox: str | Path = ".handover/outbox",
 ) -> list[dict[str, Any]]:
     """Retry every pending push job. Successful jobs are removed from the outbox."""
     cwd = str(cwd)

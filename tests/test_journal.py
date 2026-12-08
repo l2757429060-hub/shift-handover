@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from handoff.journal import Journal
+from handover.journal import Journal
 
 
 class JournalTests(unittest.TestCase):

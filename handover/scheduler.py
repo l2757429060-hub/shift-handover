@@ -9,7 +9,7 @@ The scheduler is deliberately boring. It owns four things:
    loop can spend a month's quota overnight.
 3. **Drain.** A stop file, not a SIGKILL. Running tasks finish, no new ones start,
    which is the difference between "stopped" and "half-written output everywhere".
-4. **Handoff.** Before a task runs, its capsule is written to a prompt file and
+4. **handover.** Before a task runs, its capsule is written to a prompt file and
    exported in the environment. The agent starting the work does not need to
    remember anything; it reads the capsule.
 """
@@ -51,7 +51,7 @@ class Scheduler:
         journal: Journal | None = None,
         worklog: Worklog | None = None,
         config: SchedulerConfig | None = None,
-        root: str | Path = ".handoff",
+        root: str | Path = ".handover",
     ):
         self.queue = queue
         self.journal = journal or Journal(root)
@@ -152,10 +152,10 @@ class Scheduler:
         cmd = task.get("cmd") or {}
         capsule_path = self._prepare_capsule(task)
         env = dict(os.environ)
-        env["HANDOFF_TASK"] = task["id"]
-        env["HANDOFF_SLOT"] = str(slot)
+        env["handover_TASK"] = task["id"]
+        env["handover_SLOT"] = str(slot)
         if capsule_path:
-            env["HANDOFF_CAPSULE"] = capsule_path
+            env["handover_CAPSULE"] = capsule_path
         log_path = self.logs / f"{task['id']}.log"
         argv = cmd.get("argv") if isinstance(cmd, dict) else None
         shell = cmd.get("shell") if isinstance(cmd, dict) else str(cmd)

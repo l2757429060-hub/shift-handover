@@ -30,7 +30,7 @@ class LockTimeout(TimeoutError):
 class RepoLock:
     def __init__(
         self,
-        path: str | Path = ".handoff/repo.lock",
+        path: str | Path = ".handover/repo.lock",
         *,
         stale_s: float = 900,
         history: str | Path | None = None,

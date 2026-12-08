@@ -6,7 +6,7 @@ Run with::
 
 It builds a throwaway workspace under ``.demo`` (delete it afterwards, it is
 gitignored), enqueues three tasks, lets one fail on purpose, then prints the
-journal, the handoff capsule and the queue statistics.
+journal, the handover capsule and the queue statistics.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from handoff import Journal, Queue, Scheduler, SchedulerConfig, Worklog
+from handover import Journal, Queue, Scheduler, SchedulerConfig, Worklog
 
 ROOT = Path(__file__).resolve().parent.parent / ".demo"
 
@@ -34,7 +34,7 @@ def main() -> int:
         phase="build",
         did="wrote the module",
         next_actions=["run tests", "fix what breaks"],
-        files=["handoff/queue.py"],
+        files=["handover/queue.py"],
     )
 
     queue.add("say hello", [sys.executable, "-c", "print('hello from a slot')"], priority=10)

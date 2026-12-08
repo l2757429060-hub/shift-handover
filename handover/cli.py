@@ -1,4 +1,4 @@
-"""Command line interface: ``python -m handoff``."""
+"""Command line interface: ``python -m handover``."""
 from __future__ import annotations
 
 import argparse
@@ -17,8 +17,8 @@ from .worklog import CAPSULE_MAX_CHARS, Worklog
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="handoff", description="Agent shift handoff toolkit")
-    ap.add_argument("--root", default=".handoff", help="state directory (default: .handoff)")
+    ap = argparse.ArgumentParser(prog="handover", description="Agent shift handover toolkit")
+    ap.add_argument("--root", default=".handover", help="state directory (default: .handover)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("init", help="create the state directory")
@@ -51,7 +51,7 @@ def _build_parser() -> argparse.ArgumentParser:
     sub.add_parser("drain", help="finish running tasks, claim no new ones")
     sub.add_parser("resume", help="clear the drain flag")
 
-    p_wl = sub.add_parser("worklog", help="handoff capsules")
+    p_wl = sub.add_parser("worklog", help="handover capsules")
     wl = p_wl.add_subparsers(dest="wl_cmd", required=True)
     p_wl_open = wl.add_parser("open")
     p_wl_open.add_argument("task")
@@ -224,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(worklog.resume_packet(args.task), ensure_ascii=False, indent=2))
                 return 0
             text = worklog.capsule(args.task, max_chars=args.max_chars)
-            print(text or f"{args.task}: no handoff record")
+            print(text or f"{args.task}: no handover record")
             return 0 if text else 1
         if args.wl_cmd == "show":
             print(worklog.timeline(args.task))

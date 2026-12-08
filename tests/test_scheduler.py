@@ -4,10 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from handoff.journal import Journal
-from handoff.queue import Queue
-from handoff.scheduler import Scheduler, SchedulerConfig
-from handoff.worklog import Worklog
+from handover.journal import Journal
+from handover.queue import Queue
+from handover.scheduler import Scheduler, SchedulerConfig
+from handover.worklog import Worklog
 
 
 class SchedulerTests(unittest.TestCase):

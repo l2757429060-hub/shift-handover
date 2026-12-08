@@ -67,7 +67,7 @@ class Channel:
 
 
 class ChannelRegistry:
-    def __init__(self, path: str | Path = ".handoff/channels.json"):
+    def __init__(self, path: str | Path = ".handover/channels.json"):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
 

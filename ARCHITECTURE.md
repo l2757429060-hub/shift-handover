@@ -4,7 +4,7 @@
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│ CLI (handoff)  ·  Python API                                │
+│ CLI (handover)  ·  Python API                                │
 ├────────────────────────────────────────────────────────────┤
 │ Scheduler     槽位 / 预算 / drain / 胶囊注入 / 子进程执行      │
 ├───────────────┬───────────────┬────────────────────────────┤
@@ -52,7 +52,7 @@
 `worklog/<task>.json` 保存完整历史（最多 60 段），`capsule()` 按字符预算渲染成 prompt：
 
 ```
-【Handoff capsule v1 | task-id】
+【handover capsule v1 | task-id】
 Title / Goal / Acceptance
 Status | phase | shift
 Base commit | HEAD | dirty files
@@ -111,7 +111,7 @@ loop:
       task = queue.claim(slot, lease)
       if not task: break
       write capsule → prompts/<id>.md
-      spawn child with HANDOFF_TASK / HANDOFF_SLOT / HANDOFF_CAPSULE
+      spawn child with handover_TASK / handover_SLOT / handover_CAPSULE
   sleep(poll)
 ```
 

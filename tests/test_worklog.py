@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from handoff.worklog import Worklog
+from handover.worklog import Worklog
 
 
 class WorklogTests(unittest.TestCase):
@@ -27,7 +27,7 @@ class WorklogTests(unittest.TestCase):
             phase="test",
             did="wrote module and first test",
             next_actions=["run pytest", "fix failures"],
-            files=["handoff/queue.py"],
+            files=["handover/queue.py"],
         )
         self.assertEqual(data["state"]["status"], "in_progress")
         self.assertEqual(data["state"]["next"], "run pytest")

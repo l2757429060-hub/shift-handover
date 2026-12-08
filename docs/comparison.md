@@ -4,7 +4,7 @@
 
 ## 对照表
 
-| 能力 | agent-handoff | LangGraph | AutoGen | Claude Agent SDK | Celery | Temporal |
+| 能力 | agent-handover | LangGraph | AutoGen | Claude Agent SDK | Celery | Temporal |
 |---|---|---|---|---|---|---|
 | 会话内多 agent 编排 | ✗ | ✓ | ✓ | 部分 | ✗ | ✗ |
 | 跨会话任务队列 | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ |
@@ -27,7 +27,7 @@
 
 **只用 Celery / Temporal**：任务是普通后台作业，不涉及"交接语义"和"agent 失忆"；你需要的是吞吐和分布式事务。
 
-**用 handoff 叠加**：已经有一个会话内框架，但遇到下面任一情况——
+**用 handover 叠加**：已经有一个会话内框架，但遇到下面任一情况——
 
 - 任务要跨天/跨进程，接手者必须知道上一班干到哪；
 - 多个 agent 会同时改同一个仓库；
@@ -42,8 +42,8 @@
 - **没有沙箱**。执行的是本机命令，权限隔离要自己包一层。
 - **没有 exactly-once**。需要幂等键；重复执行是显式接受的代价。
 - **没有 UI**。所有可观测性靠文件与 CLI。
-- **胶囊依赖 agent 配合**。如果接手者不读 `HANDOFF_CAPSULE`，制度就落空。
+- **胶囊依赖 agent 配合**。如果接手者不读 `handover_CAPSULE`，制度就落空。
 
 ## 一句话
 
-框架负责"想"，handoff 负责"接着干、别踩、留痕、别谎报"。
+框架负责"想"，handover 负责"接着干、别踩、留痕、别谎报"。

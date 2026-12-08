@@ -69,7 +69,7 @@
 
 **根因**：交接信息存在对话历史里，而对话历史会被压缩、会被截断、会随进程消失。
 
-**处理**：交接账落盘为 JSON + Markdown；`checkpoint` 强制写"做了什么 + 下一步"；`capsule()` 渲染时硬保留尾部（下一步、铁律、完整账路径）；调度器执行前把胶囊写进 `prompts/<task>.md` 并注入 `HANDOFF_CAPSULE`。
+**处理**：交接账落盘为 JSON + Markdown；`checkpoint` 强制写"做了什么 + 下一步"；`capsule()` 渲染时硬保留尾部（下一步、铁律、完整账路径）；调度器执行前把胶囊写进 `prompts/<task>.md` 并注入 `handover_CAPSULE`。
 
 **残留风险**：胶囊只能保证"信息在"，不能保证"接手者读了"。这需要在 agent 侧的第一条指令里强制引用该文件。
 

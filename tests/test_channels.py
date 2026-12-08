@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from handoff.channels import ChannelRegistry
+from handover.channels import ChannelRegistry
 
 
 class ChannelTests(unittest.TestCase):

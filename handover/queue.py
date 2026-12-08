@@ -84,7 +84,7 @@ def _task(row: sqlite3.Row) -> dict[str, Any]:
 class Queue:
     """A task queue backed by a single SQLite file."""
 
-    def __init__(self, path: str | Path = ".handoff/queue.db") -> None:
+    def __init__(self, path: str | Path = ".handover/queue.db") -> None:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._conn() as conn:
